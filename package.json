@@ -15,15 +15,12 @@
     "react-router-dom": "^6.30.6",
     "react-scripts": "5.0.1"
   },
-  "devDependencies": {
-    "json-server": "^0.17.4"
-  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test --env=jsdom",
     "eject": "react-scripts eject",
-    "server": "json-server --watch db.json --port 3001"
+    "server": "npm --prefix server run dev"
   },
   "browserslist": [
     ">0.2%",
