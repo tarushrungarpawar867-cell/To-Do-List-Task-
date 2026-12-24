@@ -13,7 +13,7 @@ export interface Task {
   dueDate: string; // YYYY-MM-DD or empty
   dueTime: string; // HH:mm or empty
   createdAt: number;
-  completedAt?: number;
+  completedAt?: number | null;
 }
 
 export type NewTask = Pick<

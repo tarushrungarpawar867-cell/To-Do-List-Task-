@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
+import { useForm } from "react-hook-form";
 import {
   Category,
   CATEGORIES,
@@ -14,61 +15,91 @@ interface Props {
   onAdd: (task: NewTask) => void;
 }
 
-export default function TaskForm({ onAdd }: Props) {
-  const [title, setTitle] = useState("");
-  const [dueDate, setDueDate] = useState("");
-  const [dueTime, setDueTime] = useState("");
-  const [priority, setPriority] = useState<Priority>("medium");
-  const [category, setCategory] = useState<Category>("Personal");
+interface FormValues {
+  title: string;
+  dueDate: string;
+  dueTime: string;
+  priority: Priority;
+  category: Category;
+}
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = title.trim();
-    if (!text) return;
+export default function TaskForm({ onAdd }: Props) {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useForm<FormValues>({
+    defaultValues: {
+      title: "",
+      dueDate: "",
+      dueTime: "",
+      priority: "medium",
+      category: "Personal",
+    },
+  });
+  const dueDate = watch("dueDate");
+  const dueTime = watch("dueTime");
+  const priority = watch("priority");
+
+  const submit = (values: FormValues) => {
     onAdd({
-      title: text,
-      priority,
-      category,
-      dueDate: dueDate || (dueTime ? toDateInput(new Date()) : ""),
-      dueTime,
+      title: values.title.trim(),
+      priority: values.priority,
+      category: values.category,
+      dueDate:
+        values.dueDate || (values.dueTime ? toDateInput(new Date()) : ""),
+      dueTime: values.dueTime,
     });
-    setTitle("");
-    setDueDate("");
-    setDueTime("");
+    // keep the chosen priority and category for the next task
+    reset({ ...values, title: "", dueDate: "", dueTime: "" });
   };
 
   const quick = (days: number) =>
-    setDueDate(toDateInput(addDays(new Date(), days)));
+    setValue("dueDate", toDateInput(addDays(new Date(), days)));
 
   return (
-    <form className="card form" onSubmit={submit}>
+    <form className="card form" onSubmit={handleSubmit(submit)}>
       <div className="form-main">
         <input
           className="text-input"
           placeholder="What needs to get done?"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          aria-label="Task title"
+          aria-invalid={!!errors.title}
+          {...register("title", {
+            validate: (value) => {
+              if (!value.trim()) return "Please type a title";
+              return (
+                value.trim().length <= 100 || "Keep it under 100 characters"
+              );
+            },
+          })}
         />
-        <button className="btn-primary" type="submit" disabled={!title.trim()}>
+        <button className="btn-primary" type="submit">
           + Add
         </button>
       </div>
+      {errors.title && (
+        <p className="field-error" role="alert">
+          {errors.title.message}
+        </p>
+      )}
 
       <div className="form-row">
         <label className="field">
           <span>📅</span>
           <input
             type="date"
-            value={dueDate}
-            onChange={(e) => setDueDate(e.target.value)}
+            {...register("dueDate")}
           />
         </label>
         <label className="field">
           <span>⏰</span>
           <input
             type="time"
-            value={dueTime}
-            onChange={(e) => setDueTime(e.target.value)}
+            {...register("dueTime")}
           />
         </label>
         <div className="quick">
@@ -86,8 +117,8 @@ export default function TaskForm({ onAdd }: Props) {
               type="button"
               className="chip chip-ghost"
               onClick={() => {
-                setDueDate("");
-                setDueTime("");
+                setValue("dueDate", "");
+                setValue("dueTime", "");
               }}
             >
               Clear
@@ -103,7 +134,7 @@ export default function TaskForm({ onAdd }: Props) {
               key={p}
               type="button"
               className={"seg seg-" + p + (priority === p ? " active" : "")}
-              onClick={() => setPriority(p)}
+              onClick={() => setValue("priority", p)}
             >
               {p}
             </button>
@@ -111,8 +142,7 @@ export default function TaskForm({ onAdd }: Props) {
         </div>
         <select
           className="select"
-          value={category}
-          onChange={(e) => setCategory(e.target.value as Category)}
+          {...register("category")}
         >
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>

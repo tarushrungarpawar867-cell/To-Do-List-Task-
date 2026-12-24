@@ -16,7 +16,7 @@ export default function Footer({
       <span>
         {activeCount} {activeCount === 1 ? "task" : "tasks"} left
       </span>
-      <span className="hint">Double-click a task to edit</span>
+      <span className="hint">Click a title to see details</span>
       <button
         className="link-btn"
         onClick={onClearCompleted}

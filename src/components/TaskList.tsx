@@ -6,7 +6,7 @@ interface Props {
   tasks: Task[];
   now: number;
   onToggle: (id: string) => void;
-  onDelete: (id: string) => void;
+  onDelete: (id: string) => Promise<unknown>;
   onEdit: (id: string, patch: Partial<Task>) => void;
 }
 

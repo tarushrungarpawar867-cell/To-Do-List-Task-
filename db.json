@@ -1,0 +1,54 @@
+{
+  "tasks": [
+    {
+      "id": "s1",
+      "title": "Plan the week ahead",
+      "completed": false,
+      "priority": "high",
+      "category": "Work",
+      "dueDate": "2026-12-24",
+      "dueTime": "20:00",
+      "createdAt": 1798095691520
+    },
+    {
+      "id": "s2",
+      "title": "Morning walk and stretch",
+      "completed": true,
+      "priority": "low",
+      "category": "Health",
+      "dueDate": "2026-12-24",
+      "dueTime": "07:00",
+      "createdAt": 1798095692520
+    },
+    {
+      "id": "s3",
+      "title": "Finish the React project",
+      "completed": false,
+      "priority": "medium",
+      "category": "Study",
+      "dueDate": "2026-12-26",
+      "dueTime": "17:30",
+      "createdAt": 1798095693520
+    },
+    {
+      "id": "s4",
+      "title": "Buy groceries",
+      "completed": false,
+      "priority": "low",
+      "category": "Shopping",
+      "dueDate": "2026-12-25",
+      "dueTime": "",
+      "createdAt": 1798095694520
+    },
+    {
+      "id": "s5",
+      "title": "Call mom",
+      "completed": false,
+      "priority": "medium",
+      "category": "Personal",
+      "dueDate": "",
+      "dueTime": "",
+      "createdAt": 1798095695520
+    }
+  ]
+}

@@ -9,26 +9,37 @@
   ],
   "main": "src/index.tsx",
   "dependencies": {
+    "@tanstack/react-query": "^5.108.9",
     "loader-utils": "3.2.1",
     "react": "18.2.0",
     "react-dom": "18.2.0",
+    "react-hook-form": "^7.94.0",
+    "react-router-dom": "^6.30.6",
     "react-scripts": "5.0.1"
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
     "@types/react": "18.2.38",
     "@types/react-dom": "18.2.15",
-    "typescript": "4.4.4"
+    "json-server": "^0.17.4",
+    "typescript": "^4.9.5"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "server": "json-server --watch db.json --port 3001"
   },
   "browserslist": [
     ">0.2%",
     "not dead",
     "not ie <= 11",
     "not op_mini all"
-  ]
+  ],
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  }
 }

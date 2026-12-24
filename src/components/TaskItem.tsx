@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Category,
   CATEGORIES,
@@ -15,7 +16,7 @@ interface Props {
   task: Task;
   now: number;
   onToggle: (id: string) => void;
-  onDelete: (id: string) => void;
+  onDelete: (id: string) => Promise<unknown>;
   onEdit: (id: string, patch: Partial<Task>) => void;
 }
 
@@ -60,7 +61,10 @@ export default function TaskItem({
 
   const remove = () => {
     setLeaving(true);
-    window.setTimeout(() => onDelete(task.id), 220);
+    window.setTimeout(
+      () => onDelete(task.id).catch(() => setLeaving(false)),
+      220
+    );
   };
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -167,12 +171,8 @@ export default function TaskItem({
       </button>
 
       <div className="task-body">
-        <div
-          className="task-title"
-          onDoubleClick={startEdit}
-          title="Double-click to edit"
-        >
-          {task.title}
+        <div className="task-title">
+          <Link to={"/tasks/" + task.id}>{task.title}</Link>
         </div>
         <div className="task-meta">
           {label && <span className={"badge due-" + status}>📅 {label}</span>}

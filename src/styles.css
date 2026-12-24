@@ -650,6 +650,49 @@ select {
   cursor: default;
 }
 
+/* ---------- Nav, pages, messages ---------- */
+.nav {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 18px 0;
+}
+.nav + .container {
+  padding-top: 14px;
+}
+.nav a,
+.page a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.task-title a {
+  color: inherit;
+  text-decoration: inherit;
+}
+.task-title a:hover {
+  color: var(--accent);
+}
+.page {
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.notice {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+.notice.error,
+.field-error {
+  color: var(--danger);
+}
+.field-error {
+  margin: -4px 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 /* ---------- Toasts ---------- */
 .toasts {
   position: fixed;
