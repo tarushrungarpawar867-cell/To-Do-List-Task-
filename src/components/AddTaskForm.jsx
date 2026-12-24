@@ -1,29 +1,14 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import {
-  Category,
   CATEGORIES,
   CATEGORY_EMOJI,
-  NewTask,
-  Priority,
   PRIORITIES,
   addDays,
   toDateInput,
-} from "../types";
+} from "../taskUtils";
 
-interface Props {
-  onAdd: (task: NewTask) => void;
-}
-
-interface FormValues {
-  title: string;
-  dueDate: string;
-  dueTime: string;
-  priority: Priority;
-  category: Category;
-}
-
-export default function TaskForm({ onAdd }: Props) {
+export default function AddTaskForm({ onAdd }) {
   const {
     register,
     handleSubmit,
@@ -31,7 +16,7 @@ export default function TaskForm({ onAdd }: Props) {
     setValue,
     watch,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm({
     defaultValues: {
       title: "",
       dueDate: "",
@@ -44,7 +29,7 @@ export default function TaskForm({ onAdd }: Props) {
   const dueTime = watch("dueTime");
   const priority = watch("priority");
 
-  const submit = (values: FormValues) => {
+  const submit = (values) => {
     onAdd({
       title: values.title.trim(),
       priority: values.priority,
@@ -57,7 +42,7 @@ export default function TaskForm({ onAdd }: Props) {
     reset({ ...values, title: "", dueDate: "", dueTime: "" });
   };
 
-  const quick = (days: number) =>
+  const quick = (days) =>
     setValue("dueDate", toDateInput(addDays(new Date(), days)));
 
   return (
@@ -90,17 +75,11 @@ export default function TaskForm({ onAdd }: Props) {
       <div className="form-row">
         <label className="field">
           <span>📅</span>
-          <input
-            type="date"
-            {...register("dueDate")}
-          />
+          <input type="date" {...register("dueDate")} />
         </label>
         <label className="field">
           <span>⏰</span>
-          <input
-            type="time"
-            {...register("dueTime")}
-          />
+          <input type="time" {...register("dueTime")} />
         </label>
         <div className="quick">
           <button type="button" className="chip" onClick={() => quick(0)}>
@@ -140,10 +119,7 @@ export default function TaskForm({ onAdd }: Props) {
             </button>
           ))}
         </div>
-        <select
-          className="select"
-          {...register("category")}
-        >
+        <select className="select" {...register("category")}>
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>
               {CATEGORY_EMOJI[c]} {c}

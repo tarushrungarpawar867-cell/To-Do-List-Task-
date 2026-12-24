@@ -1,14 +1,6 @@
 import React from "react";
 
-interface Props {
-  total: number;
-  completed: number;
-  now: number;
-  theme: "light" | "dark";
-  onToggleTheme: () => void;
-}
-
-function greeting(h: number) {
+function greeting(h) {
   if (h < 5) return "Burning the midnight oil";
   if (h < 12) return "Good morning";
   if (h < 17) return "Good afternoon";
@@ -22,7 +14,7 @@ export default function Header({
   now,
   theme,
   onToggleTheme,
-}: Props) {
+}) {
   const d = new Date(now);
   const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
   const R = 28;

@@ -1,35 +1,6 @@
-export type Priority = "low" | "medium" | "high";
-export type Category = "Personal" | "Work" | "Study" | "Health" | "Shopping";
-export type Filter = "all" | "today" | "upcoming" | "overdue" | "completed";
-export type SortBy = "created" | "due" | "priority";
-export type DueStatus = "done" | "none" | "overdue" | "today" | "upcoming";
+export const CATEGORIES = ["Personal", "Work", "Study", "Health", "Shopping"];
 
-export interface Task {
-  id: string;
-  title: string;
-  completed: boolean;
-  priority: Priority;
-  category: Category;
-  dueDate: string; // YYYY-MM-DD or empty
-  dueTime: string; // HH:mm or empty
-  createdAt: number;
-  completedAt?: number | null;
-}
-
-export type NewTask = Pick<
-  Task,
-  "title" | "priority" | "category" | "dueDate" | "dueTime"
->;
-
-export const CATEGORIES: Category[] = [
-  "Personal",
-  "Work",
-  "Study",
-  "Health",
-  "Shopping",
-];
-
-export const CATEGORY_EMOJI: Record<Category, string> = {
+export const CATEGORY_EMOJI = {
   Personal: "🏡",
   Work: "💼",
   Study: "📚",
@@ -37,35 +8,35 @@ export const CATEGORY_EMOJI: Record<Category, string> = {
   Shopping: "🛍️",
 };
 
-export const PRIORITIES: Priority[] = ["low", "medium", "high"];
-export const PRIORITY_RANK: Record<Priority, number> = {
+export const PRIORITIES = ["low", "medium", "high"];
+export const PRIORITY_RANK = {
   high: 0,
   medium: 1,
   low: 2,
 };
 
-function pad(n: number) {
+function pad(n) {
   return n < 10 ? "0" + n : String(n);
 }
 
-export function toDateInput(d: Date) {
+export function toDateInput(d) {
   return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 }
 
-export function addDays(d: Date, n: number) {
+export function addDays(d, n) {
   const x = new Date(d);
   x.setDate(x.getDate() + n);
   return x;
 }
 
-export function dueTimestamp(t: Task): number | null {
+export function dueTimestamp(t) {
   if (!t.dueDate) return null;
   const time = t.dueTime || "23:59";
   const ts = new Date(t.dueDate + "T" + time).getTime();
   return isNaN(ts) ? null : ts;
 }
 
-export function getDueStatus(t: Task, now: number): DueStatus {
+export function getDueStatus(t, now) {
   if (t.completed) return "done";
   const ts = dueTimestamp(t);
   if (ts === null) return "none";
@@ -73,17 +44,17 @@ export function getDueStatus(t: Task, now: number): DueStatus {
   return t.dueDate === toDateInput(new Date(now)) ? "today" : "upcoming";
 }
 
-export function formatTime(time: string) {
+export function formatTime(time) {
   const parts = time.split(":");
   const d = new Date();
   d.setHours(Number(parts[0]), Number(parts[1]), 0, 0);
   return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 }
 
-export function formatDueLabel(t: Task, now: number) {
+export function formatDueLabel(t, now) {
   if (!t.dueDate) return "";
   const today = new Date(now);
-  let day: string;
+  let day;
   if (t.dueDate === toDateInput(today)) day = "Today";
   else if (t.dueDate === toDateInput(addDays(today, 1))) day = "Tomorrow";
   else if (t.dueDate === toDateInput(addDays(today, -1))) day = "Yesterday";
@@ -97,13 +68,13 @@ export function formatDueLabel(t: Task, now: number) {
   return t.dueTime ? day + ", " + formatTime(t.dueTime) : day;
 }
 
-export function formatRelative(t: Task, now: number) {
+export function formatRelative(t, now) {
   const ts = dueTimestamp(t);
   if (ts === null) return "";
   const diff = ts - now;
   const mins = Math.round(Math.abs(diff) / 60000);
   if (mins < 1) return "due now";
-  let text: string;
+  let text;
   if (mins < 60) {
     text = mins + "m";
   } else if (mins < 60 * 24) {

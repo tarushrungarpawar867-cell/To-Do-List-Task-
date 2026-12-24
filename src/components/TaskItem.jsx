@@ -1,39 +1,22 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  Category,
   CATEGORIES,
   CATEGORY_EMOJI,
-  Priority,
   PRIORITIES,
-  Task,
   formatDueLabel,
   formatRelative,
   getDueStatus,
-} from "../types";
+} from "../taskUtils";
 
-interface Props {
-  task: Task;
-  now: number;
-  onToggle: (id: string) => void;
-  onDelete: (id: string) => Promise<unknown>;
-  onEdit: (id: string, patch: Partial<Task>) => void;
-}
-
-export default function TaskItem({
-  task,
-  now,
-  onToggle,
-  onDelete,
-  onEdit,
-}: Props) {
+export default function TaskItem({ task, now, onToggle, onDelete, onEdit }) {
   const [editing, setEditing] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [title, setTitle] = useState(task.title);
   const [dueDate, setDueDate] = useState(task.dueDate);
   const [dueTime, setDueTime] = useState(task.dueTime);
-  const [priority, setPriority] = useState<Priority>(task.priority);
-  const [category, setCategory] = useState<Category>(task.category);
+  const [priority, setPriority] = useState(task.priority);
+  const [category, setCategory] = useState(task.category);
 
   const status = getDueStatus(task, now);
   const label = formatDueLabel(task, now);
@@ -67,7 +50,7 @@ export default function TaskItem({
     );
   };
 
-  const onKey = (e: React.KeyboardEvent) => {
+  const onKey = (e) => {
     if (e.key === "Enter") save();
     if (e.key === "Escape") setEditing(false);
   };
@@ -104,7 +87,7 @@ export default function TaskItem({
             <select
               className="select"
               value={priority}
-              onChange={(e) => setPriority(e.target.value as Priority)}
+              onChange={(e) => setPriority(e.target.value)}
             >
               {PRIORITIES.map((p) => (
                 <option key={p} value={p}>
@@ -115,7 +98,7 @@ export default function TaskItem({
             <select
               className="select"
               value={category}
-              onChange={(e) => setCategory(e.target.value as Category)}
+              onChange={(e) => setCategory(e.target.value)}
             >
               {CATEGORIES.map((c) => (
                 <option key={c} value={c}>

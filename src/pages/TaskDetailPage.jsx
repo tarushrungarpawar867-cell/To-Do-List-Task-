@@ -2,7 +2,7 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
 import { getTask } from "../api/tasks";
-import { CATEGORY_EMOJI, formatDueLabel } from "../types";
+import { CATEGORY_EMOJI, formatDueLabel } from "../taskUtils";
 
 export default function TaskDetailPage() {
   const { id = "" } = useParams();

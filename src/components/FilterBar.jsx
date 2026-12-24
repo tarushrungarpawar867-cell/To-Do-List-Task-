@@ -1,19 +1,7 @@
 import React from "react";
-import { Category, CATEGORIES, CATEGORY_EMOJI, Filter, SortBy } from "../types";
+import { CATEGORIES, CATEGORY_EMOJI } from "../taskUtils";
 
-interface Props {
-  filter: Filter;
-  onFilter: (f: Filter) => void;
-  counts: Record<Filter, number>;
-  search: string;
-  onSearch: (s: string) => void;
-  sortBy: SortBy;
-  onSort: (s: SortBy) => void;
-  category: Category | "All";
-  onCategory: (c: Category | "All") => void;
-}
-
-const TABS: { key: Filter; label: string }[] = [
+const TABS = [
   { key: "all", label: "All" },
   { key: "today", label: "Today" },
   { key: "upcoming", label: "Upcoming" },
@@ -31,7 +19,7 @@ export default function FilterBar({
   onSort,
   category,
   onCategory,
-}: Props) {
+}) {
   return (
     <section className="filters">
       <div className="search-row">
@@ -46,7 +34,7 @@ export default function FilterBar({
         <select
           className="select"
           value={sortBy}
-          onChange={(e) => onSort(e.target.value as SortBy)}
+          onChange={(e) => onSort(e.target.value)}
           aria-label="Sort tasks"
         >
           <option value="created">Sort: Newest</option>

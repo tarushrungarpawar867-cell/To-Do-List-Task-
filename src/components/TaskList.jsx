@@ -1,22 +1,7 @@
 import React from "react";
 import TaskItem from "./TaskItem";
-import { Task } from "../types";
 
-interface Props {
-  tasks: Task[];
-  now: number;
-  onToggle: (id: string) => void;
-  onDelete: (id: string) => Promise<unknown>;
-  onEdit: (id: string, patch: Partial<Task>) => void;
-}
-
-export default function TaskList({
-  tasks,
-  now,
-  onToggle,
-  onDelete,
-  onEdit,
-}: Props) {
+export default function TaskList({ tasks, now, onToggle, onDelete, onEdit }) {
   if (tasks.length === 0) {
     return (
       <div className="empty">

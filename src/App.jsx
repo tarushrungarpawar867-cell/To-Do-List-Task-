@@ -7,10 +7,7 @@ import { useLocalStorage } from "./hooks/useLocalStorage";
 import "./styles.css";
 
 export default function App() {
-  const [theme, setTheme] = useLocalStorage<"light" | "dark">(
-    "aesthetic-todo-theme",
-    "light"
-  );
+  const [theme, setTheme] = useLocalStorage("aesthetic-todo-theme", "light");
   const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
   return (

@@ -1,13 +1,11 @@
 {
-  "name": "react-typescript",
+  "name": "task-app",
   "version": "1.0.0",
-  "description": "React and TypeScript example starter project",
+  "description": "React task app",
   "keywords": [
-    "typescript",
-    "react",
-    "starter"
+    "react"
   ],
-  "main": "src/index.tsx",
+  "main": "src/index.js",
   "dependencies": {
     "@tanstack/react-query": "^5.108.9",
     "loader-utils": "3.2.1",
@@ -18,11 +16,7 @@
     "react-scripts": "5.0.1"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
-    "@types/react": "18.2.38",
-    "@types/react-dom": "18.2.15",
-    "json-server": "^0.17.4",
-    "typescript": "^4.9.5"
+    "json-server": "^0.17.4"
   },
   "scripts": {
     "start": "react-scripts start",

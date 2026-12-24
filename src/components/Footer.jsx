@@ -1,16 +1,10 @@
 import React from "react";
 
-interface Props {
-  activeCount: number;
-  completedCount: number;
-  onClearCompleted: () => void;
-}
-
 export default function Footer({
   activeCount,
   completedCount,
   onClearCompleted,
-}: Props) {
+}) {
   return (
     <footer className="footer">
       <span>

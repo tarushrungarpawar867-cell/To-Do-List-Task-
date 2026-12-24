@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 
-export function useLocalStorage<T>(key: string, initial: T) {
-  const [value, setValue] = useState<T>(() => {
+export function useLocalStorage(key, initial) {
+  const [value, setValue] = useState(() => {
     try {
       const raw = window.localStorage.getItem(key);
-      return raw ? (JSON.parse(raw) as T) : initial;
+      return raw ? JSON.parse(raw) : initial;
     } catch (e) {
       return initial;
     }
@@ -18,7 +18,7 @@ export function useLocalStorage<T>(key: string, initial: T) {
     }
   }, [key, value]);
 
-  return [value, setValue] as const;
+  return [value, setValue];
 }
 
 export default useLocalStorage;

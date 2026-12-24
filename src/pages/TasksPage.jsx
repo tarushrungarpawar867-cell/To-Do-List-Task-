@@ -1,39 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Header from "../components/Header";
-import TaskForm from "../components/TaskForm";
+import AddTaskForm from "../components/AddTaskForm";
 import FilterBar from "../components/FilterBar";
 import TaskList from "../components/TaskList";
 import Footer from "../components/Footer";
+import { createTask, deleteTask, getTasks, updateTask } from "../api/tasks";
 import {
-  createTask,
-  deleteTask,
-  getTasks,
-  updateTask,
-} from "../api/tasks";
-import {
-  Category,
-  Filter,
-  NewTask,
   PRIORITY_RANK,
-  SortBy,
-  Task,
   dueTimestamp,
   getDueStatus,
   toDateInput,
-} from "../types";
+} from "../taskUtils";
 
-interface Toast {
-  id: string;
-  text: string;
-}
-
-interface Props {
-  theme: "light" | "dark";
-  onToggleTheme: () => void;
-}
-
-export default function TasksPage({ theme, onToggleTheme }: Props) {
+export default function TasksPage({ theme, onToggleTheme }) {
   const queryClient = useQueryClient();
   const tasksQuery = useQuery({ queryKey: ["tasks"], queryFn: getTasks });
   const tasks = useMemo(() => tasksQuery.data ?? [], [tasksQuery.data]);
@@ -42,12 +22,11 @@ export default function TasksPage({ theme, onToggleTheme }: Props) {
     queryClient.invalidateQueries({ queryKey: ["tasks"] });
 
   const addMutation = useMutation({
-    mutationFn: createTask,
+    mutationFn: ({ title, ...details }) => createTask(title, details),
     onSettled: invalidateTasks,
   });
   const updateMutation = useMutation({
-    mutationFn: ({ id, changes }: { id: string; changes: Partial<Task> }) =>
-      updateTask(id, changes),
+    mutationFn: ({ id, changes }) => updateTask(id, changes),
     onSettled: invalidateTasks,
   });
   const deleteMutation = useMutation({
@@ -55,7 +34,7 @@ export default function TasksPage({ theme, onToggleTheme }: Props) {
     onSettled: invalidateTasks,
   });
   const clearMutation = useMutation({
-    mutationFn: (ids: string[]) => Promise.all(ids.map(deleteTask)),
+    mutationFn: (ids) => Promise.all(ids.map(deleteTask)),
     onSettled: invalidateTasks,
   });
   const saveFailed =
@@ -64,12 +43,12 @@ export default function TasksPage({ theme, onToggleTheme }: Props) {
     deleteMutation.isError ||
     clearMutation.isError;
 
-  const [filter, setFilter] = useState<Filter>("all");
-  const [sortBy, setSortBy] = useState<SortBy>("due");
-  const [category, setCategory] = useState<Category | "All">("All");
+  const [filter, setFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("due");
+  const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [now, setNow] = useState(Date.now());
-  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [toasts, setToasts] = useState([]);
   const prevNow = useRef(now);
 
   // live clock - ticks every 15 seconds
@@ -101,7 +80,7 @@ export default function TasksPage({ theme, onToggleTheme }: Props) {
 
   const todayStr = toDateInput(new Date(now));
 
-  const matchesFilter = (t: Task, f: Filter) => {
+  const matchesFilter = (t, f) => {
     const status = getDueStatus(t, now);
     switch (f) {
       case "today":
@@ -118,14 +97,14 @@ export default function TasksPage({ theme, onToggleTheme }: Props) {
   };
 
   const counts = useMemo(() => {
-    const c: Record<Filter, number> = {
+    const c = {
       all: 0,
       today: 0,
       upcoming: 0,
       overdue: 0,
       completed: 0,
     };
-    (Object.keys(c) as Filter[]).forEach((f) => {
+    Object.keys(c).forEach((f) => {
       c[f] = tasks.filter((t) => matchesFilter(t, f)).length;
     });
     return c;
@@ -160,9 +139,9 @@ export default function TasksPage({ theme, onToggleTheme }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tasks, filter, category, search, sortBy, now]);
 
-  const addTask = (data: NewTask) => addMutation.mutate(data);
+  const addTask = (data) => addMutation.mutate(data);
 
-  const toggleTask = (id: string) => {
+  const toggleTask = (id) => {
     const task = tasks.find((t) => t.id === id);
     if (!task) return;
     updateMutation.mutate({
@@ -174,10 +153,9 @@ export default function TasksPage({ theme, onToggleTheme }: Props) {
     });
   };
 
-  const removeTask = (id: string) => deleteMutation.mutateAsync(id);
+  const removeTask = (id) => deleteMutation.mutateAsync(id);
 
-  const editTask = (id: string, changes: Partial<Task>) =>
-    updateMutation.mutate({ id, changes });
+  const editTask = (id, changes) => updateMutation.mutate({ id, changes });
 
   const clearCompleted = () =>
     clearMutation.mutate(tasks.filter((t) => t.completed).map((t) => t.id));
@@ -195,7 +173,7 @@ export default function TasksPage({ theme, onToggleTheme }: Props) {
           theme={theme}
           onToggleTheme={onToggleTheme}
         />
-        <TaskForm onAdd={addTask} />
+        <AddTaskForm onAdd={addTask} />
         <FilterBar
           filter={filter}
           onFilter={setFilter}
